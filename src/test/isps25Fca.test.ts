@@ -10,7 +10,7 @@ describe("ISPS25 other determined causes", () => {
   it("lists FCA after moyamoya and keeps original labels", () => {
     const list = ISPS25_OTHER_DETERMINED_CAUSES;
     expect(list).toHaveLength(10);
-    expect(list).toContainEqual({ id: "focalCerebralArteriopathy", label: "Focal cerebral arteriopathy (FCA)" });
+    expect(list).toContainEqual({ id: "focalCerebralArteriopathy", label: "Focal cerebral arteriopathy (FCA)", referenceSectionId: "fca-reference" });
     const ids = list.map((c) => c.id);
     expect(ids.indexOf("focalCerebralArteriopathy")).toBe(ids.indexOf("moyamoya") + 1);
     expect(list.filter((c) => c.id !== "focalCerebralArteriopathy").map((c) => c.label)).toEqual([

@@ -77,6 +77,7 @@ import ThrombectomyOutcomeTracker from "./ThrombectomyOutcomeTracker";
 import PREVENTScoreCalculator from "./PREVENTScoreCalculator";
 import CTPPenumbraCalculator from "./CTPPenumbraCalculator";
 import ISPS25StrokePhenotyping from "./ISPS25StrokePhenotyping";
+import FcaReference from "./FcaReference";
 import EsusSection from "./EsusSection";
 import AtrialCardiopathyChecklist from "./AtrialCardiopathyChecklist";
 import StrokeHistoryTemplate from "./StrokeHistoryTemplate";
@@ -6053,6 +6054,7 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
               { id: "lipid-risk", label: "Lipid Risk", icon: <Pill className="h-3.5 w-3.5 text-yellow-500" /> },
               { id: "stroke-history", label: "Stroke History", icon: <FileText className="h-3.5 w-3.5 text-slate-500" /> },
               { id: "stroke-phenotyping", label: "Stroke Phenotyping", icon: <Search className="h-3.5 w-3.5 text-blue-400" />, keywords: "isps25 ischemic stroke phenotyping system 2025" },
+              { id: "fca-reference", label: "Focal cerebral arteriopathy (FCA)", icon: <FileText className="h-3.5 w-3.5 text-purple-500" />, keywords: "fca focal cerebral arteriopathy tca transient cerebral angiopathy vips vessel wall imaging vwi vwe nimhans" },
               { id: "esus", label: "ESUS", icon: <Search className="h-3.5 w-3.5 text-amber-500" />, keywords: "esus embolic stroke of undetermined source cryptogenic atrial cardiopathy pfo aortic arch plaque cancer nbte arcadia hart" },
               { id: "atrial-cardiopathy", label: "Atrial cardiopathy", icon: <Heart className="h-3.5 w-3.5 text-rose-400" />, keywords: "atrial cardiopathy ptfv1 nt-probnp lavi left atrial volume p wave terminal force esus cryptogenic arcadia" },
               { id: "lab-investigations", label: "Lab Investigations", icon: <TestTube className="h-3.5 w-3.5 text-green-400" />, keywords: "labs ocr cbc coagulation lipid" },
@@ -6451,6 +6453,10 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
           {/* ISPS25 Stroke Phenotyping System */}
           <LazySection id="stroke-phenotyping">
             <ISPS25StrokePhenotyping />
+          </LazySection>
+
+          <LazySection id="fca-reference">
+            <FcaReference />
           </LazySection>
 
           <LazySection id="esus">

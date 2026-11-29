@@ -56,7 +56,7 @@ const Index = () => {
         "lvo-dashboard", "treatment-decision",
         "ctp-penumbra", "aspects-calculator", "vascular-anatomy",
         "nihss-calculator", "gcs-calculator", "prevent-score", "kdigo-heatmap",
-        "prime-tool", "lipid-risk", "stroke-history", "stroke-phenotyping", "esus", "atrial-cardiopathy", "workup-checklist",
+        "prime-tool", "lipid-risk", "stroke-history", "stroke-phenotyping", "fca-reference", "esus", "atrial-cardiopathy", "workup-checklist",
         "mevo-oriental", "vessel-occlusion-spectrum",
         "acetazolamide-asl-cvr", "tcd-bhi-cvr"
       ];

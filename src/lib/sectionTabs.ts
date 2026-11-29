@@ -68,6 +68,7 @@ export const SECTION_TO_TAB: Record<string, string> = {
   "cor-triatriatum": "ischemic",
   "atrial-cardiopathy": "ischemic",
   "stroke-phenotyping": "ischemic",
+  "fca-reference": "ischemic",
   "treatment-recommender": "ischemic",
   "recurrent-dapt": "ischemic",
   "anticoagulant-reversal": "ischemic",

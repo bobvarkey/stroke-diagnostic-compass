@@ -253,6 +253,7 @@ const navGroups: NavGroup[] = [
         label: "Stroke Phenotyping", 
         icon: <FileText className="h-4 w-4 text-indigo-500" /> 
       },
+      { id: "fca-reference", label: "Focal cerebral arteriopathy (FCA)", icon: <FileText className="h-4 w-4 text-purple-500" /> },
       {
         id: "esus",
         label: "ESUS",

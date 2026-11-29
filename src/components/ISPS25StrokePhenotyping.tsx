@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { NAVIGATE_SECTION_EVENT } from "@/lib/sectionTabs";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -246,6 +248,20 @@ const ISPS25StrokePhenotyping: React.FC = () => {
     return displays[phenotype];
   };
 
+  const openSection = (sectionId: string) => {
+    window.dispatchEvent(new CustomEvent(NAVIGATE_SECTION_EVENT, { detail: sectionId }));
+    window.dispatchEvent(new CustomEvent("force-mount-section", { detail: sectionId }));
+    const scrollToTarget = (behavior: ScrollBehavior) => {
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior });
+    };
+    setTimeout(() => scrollToTarget("instant"), 100);
+    setTimeout(() => scrollToTarget("instant"), 400);
+    setTimeout(() => scrollToTarget("smooth"), 800);
+    setTimeout(() => scrollToTarget("smooth"), 1500);
+  };
+
   const CheckboxField = ({ id, label, checked, category }: { id: keyof ISPS25Findings; label: string; checked: boolean; category?: string }) => (
     <div className="flex items-center space-x-2">
       <Checkbox
@@ -365,8 +381,26 @@ const ISPS25StrokePhenotyping: React.FC = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-3 space-y-2">
-              {ISPS25_OTHER_DETERMINED_CAUSES.map(({ id, label }) => (
-                <CheckboxField key={id} id={id} label={label} checked={findings[id]} />
+              {(ISPS25_OTHER_DETERMINED_CAUSES as readonly { id: (typeof ISPS25_OTHER_DETERMINED_CAUSES)[number]["id"]; label: string; referenceSectionId?: string }[]).map(({ id, label, referenceSectionId }) => (
+                referenceSectionId ? (
+                  <div key={id} className="flex items-center gap-1">
+                    <div className="min-w-0 flex-1">
+                      <CheckboxField id={id} label={label} checked={findings[id]} />
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 shrink-0 text-muted-foreground"
+                      aria-label="Open FCA reference"
+                      onClick={() => openSection(referenceSectionId)}
+                    >
+                      <Info className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <CheckboxField key={id} id={id} label={label} checked={findings[id]} />
+                )
               ))}
             </CardContent>
           </Card>
