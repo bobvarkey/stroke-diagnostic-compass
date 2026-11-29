@@ -77,7 +77,8 @@ import ThrombectomyOutcomeTracker from "./ThrombectomyOutcomeTracker";
 import PREVENTScoreCalculator from "./PREVENTScoreCalculator";
 import CTPPenumbraCalculator from "./CTPPenumbraCalculator";
 import ISPS25StrokePhenotyping from "./ISPS25StrokePhenotyping";
-import FcaReference from "./FcaReference";
+import FcaTabContent from "./FcaTabContent";
+import { ISCHEMIC_SUB_TABS, FCA_SECTION_ID, ischemicSubTabForSection, type IschemicSubTab } from "@/lib/ischemicSubTabs";
 import EsusSection from "./EsusSection";
 import AtrialCardiopathyChecklist from "./AtrialCardiopathyChecklist";
 import StrokeHistoryTemplate from "./StrokeHistoryTemplate";
@@ -5682,6 +5683,28 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
   const navigate = useNavigate();
   const location = useLocation();
   const [view, setView] = useState<WorkupView>(() => resolveWorkupLocation(window.location.search, window.location.hash));
+  const [ischemicSubTab, setIschemicSubTab] = useState<IschemicSubTab>(() => ischemicSubTabForSection(resolveWorkupLocation(window.location.search, window.location.hash).sectionId, "ischemic-modules"));
+  useEffect(() => {
+    if (view.tab === "ischemic") setIschemicSubTab((prev) => ischemicSubTabForSection(view.sectionId, prev));
+  }, [view.tab, view.sectionId]);
+  useEffect(() => {
+    const timers: number[] = [];
+    const onFca = (e: Event) => {
+      if ((e as CustomEvent).detail !== FCA_SECTION_ID) return;
+      setIschemicSubTab("fca");
+      [50, 200, 500].forEach((ms) => {
+        timers.push(window.setTimeout(() => {
+          const el = document.getElementById(FCA_SECTION_ID);
+          if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 136), behavior: "instant" });
+        }, ms));
+      });
+    };
+    window.addEventListener(NAVIGATE_SECTION_EVENT, onFca);
+    return () => {
+      window.removeEventListener(NAVIGATE_SECTION_EVENT, onFca);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
   const activeTab = view.tab;
   const initialViewRef = useRef(view);
   const initialHistoryState = useRef(location.state);
@@ -5974,14 +5997,13 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
         {/* Ischemic Stroke Tab Content */}
         <TabsContent value="ischemic" className="space-y-6">
           {/* Sub-tabs: carotid revascularisation is reachable from the ischemic modules too */}
-          <Tabs defaultValue="ischemic-modules" className="w-full">
+          <Tabs value={ischemicSubTab} onValueChange={(v) => setIschemicSubTab(v as IschemicSubTab)} className="w-full">
             <TabsList aria-label="Ischemic module tabs" className="flex w-full h-auto gap-1 rounded-lg border bg-muted/40 p-1 overflow-x-auto justify-start">
-              <TabsTrigger value="ischemic-modules" className="text-xs font-bold px-3 rounded-md border-0 data-[state=active]:bg-accent-blue data-[state=active]:text-white">
-                Ischemic Modules
-              </TabsTrigger>
-              <TabsTrigger value="carotid-revasc" className="text-xs font-bold px-3 rounded-md border-0 data-[state=active]:bg-teal-600 data-[state=active]:text-white">
-                Carotid Revascularisation
-              </TabsTrigger>
+              {ISCHEMIC_SUB_TABS.map((t) => (
+                <TabsTrigger key={t.value} value={t.value} className={`text-xs font-bold px-3 rounded-md border-0 ${t.activeClassName}`}>
+                  {t.label}
+                </TabsTrigger>
+              ))}
             </TabsList>
 
             <TabsContent value="ischemic-modules" className="space-y-6 mt-4">
@@ -6455,10 +6477,6 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
             <ISPS25StrokePhenotyping />
           </LazySection>
 
-          <LazySection id="fca-reference">
-            <FcaReference />
-          </LazySection>
-
           <LazySection id="esus">
             <EsusSection />
           </LazySection>
@@ -6702,6 +6720,9 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
 
             <TabsContent value="carotid-revasc" className="space-y-6 mt-4">
               <CarotidTabContent embedded />
+            </TabsContent>
+            <TabsContent value="fca" className="space-y-6 mt-4">
+              <FcaTabContent />
             </TabsContent>
           </Tabs>
         </TabsContent>
