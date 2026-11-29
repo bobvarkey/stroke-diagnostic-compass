@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { NAVIGATE_SECTION_EVENT } from "@/lib/sectionTabs";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -9,6 +11,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import ClinicalSlide from "./ClinicalSlide";
+import { ISPS25_OTHER_DETERMINED_CAUSES } from "@/lib/isps25";
 import isps25Proposal from "@/assets/isps25-proposal.webp";
 
 const ISPS25_CAPTION = "ISPS25 proposal — Yaghi S, et al. Stroke (2025).";
@@ -100,6 +103,7 @@ interface ISPS25Findings {
   dissection: boolean;
   vasculitis: boolean;
   moyamoya: boolean;
+  focalCerebralArteriopathy: boolean;
   
   // Cardiac Evidence
   afibDetected: boolean;
@@ -144,6 +148,7 @@ const ISPS25StrokePhenotyping: React.FC = () => {
     dissection: false,
     vasculitis: false,
     moyamoya: false,
+    focalCerebralArteriopathy: false,
     afibDetected: false,
     cardiacThrombus: false,
     valveDisease: false,
@@ -176,7 +181,7 @@ const ISPS25StrokePhenotyping: React.FC = () => {
       atheroscleroticPlaque, intracranialStenosis, extracranialStenosis,
       afibDetected, cardiacThrombus, valveDisease, pfoWithDVT, recentMI, lowEF,
       lacunarInfarct, deepLocation, wmhPresent,
-      dissection, vasculitis, moyamoya, thrombophiliaPositive, cancerAssociated,
+      dissection, vasculitis, moyamoya, focalCerebralArteriopathy, thrombophiliaPositive, cancerAssociated,
       sickleCell, drugRelated, iatrogenic, geneticVasculopathy
     } = findings;
 
@@ -184,7 +189,7 @@ const ISPS25StrokePhenotyping: React.FC = () => {
     const largeArteryEvidence = atheroscleroticPlaque || intracranialStenosis || extracranialStenosis;
     const cardioembolicEvidence = afibDetected || cardiacThrombus || valveDisease || recentMI || lowEF || pfoWithDVT;
     const svdEvidence = lacunarInfarct && deepLocation;
-    const otherDeterminedEvidence = dissection || vasculitis || moyamoya || thrombophiliaPositive || 
+    const otherDeterminedEvidence = dissection || vasculitis || moyamoya || focalCerebralArteriopathy || thrombophiliaPositive || 
       cancerAssociated || sickleCell || drugRelated || iatrogenic || geneticVasculopathy;
 
     const evidenceCount = [largeArteryEvidence, cardioembolicEvidence, svdEvidence, otherDeterminedEvidence].filter(Boolean).length;
@@ -241,6 +246,20 @@ const ISPS25StrokePhenotyping: React.FC = () => {
       undetermined_incomplete: { label: "Undetermined (Incomplete Workup)", color: "bg-gray-500", icon: <Info className="h-4 w-4" /> }
     };
     return displays[phenotype];
+  };
+
+  const openSection = (sectionId: string) => {
+    window.dispatchEvent(new CustomEvent(NAVIGATE_SECTION_EVENT, { detail: sectionId }));
+    window.dispatchEvent(new CustomEvent("force-mount-section", { detail: sectionId }));
+    const scrollToTarget = (behavior: ScrollBehavior) => {
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior });
+    };
+    setTimeout(() => scrollToTarget("instant"), 100);
+    setTimeout(() => scrollToTarget("instant"), 400);
+    setTimeout(() => scrollToTarget("smooth"), 800);
+    setTimeout(() => scrollToTarget("smooth"), 1500);
   };
 
   const CheckboxField = ({ id, label, checked, category }: { id: keyof ISPS25Findings; label: string; checked: boolean; category?: string }) => (
@@ -362,15 +381,27 @@ const ISPS25StrokePhenotyping: React.FC = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-3 space-y-2">
-              <CheckboxField id="dissection" label="Arterial dissection" checked={findings.dissection} />
-              <CheckboxField id="vasculitis" label="CNS vasculitis" checked={findings.vasculitis} />
-              <CheckboxField id="moyamoya" label="Moyamoya disease/syndrome" checked={findings.moyamoya} />
-              <CheckboxField id="thrombophiliaPositive" label="Thrombophilia positive" checked={findings.thrombophiliaPositive} />
-              <CheckboxField id="cancerAssociated" label="Cancer-associated" checked={findings.cancerAssociated} />
-              <CheckboxField id="sickleCell" label="Sickle cell disease" checked={findings.sickleCell} />
-              <CheckboxField id="drugRelated" label="Drug-related (cocaine, etc.)" checked={findings.drugRelated} />
-              <CheckboxField id="iatrogenic" label="Iatrogenic / procedural" checked={findings.iatrogenic} />
-              <CheckboxField id="geneticVasculopathy" label="Genetic vasculopathy (CADASIL, Fabry)" checked={findings.geneticVasculopathy} />
+              {(ISPS25_OTHER_DETERMINED_CAUSES as readonly { id: (typeof ISPS25_OTHER_DETERMINED_CAUSES)[number]["id"]; label: string; referenceSectionId?: string }[]).map(({ id, label, referenceSectionId }) => (
+                referenceSectionId ? (
+                  <div key={id} className="flex items-center gap-1">
+                    <div className="min-w-0 flex-1">
+                      <CheckboxField id={id} label={label} checked={findings[id]} />
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 shrink-0 text-muted-foreground"
+                      aria-label="Open FCA reference"
+                      onClick={() => openSection(referenceSectionId)}
+                    >
+                      <Info className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <CheckboxField key={id} id={id} label={label} checked={findings[id]} />
+                )
+              ))}
             </CardContent>
           </Card>
         </div>

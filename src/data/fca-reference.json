@@ -1,0 +1,216 @@
+{
+  "title": "Focal Cerebral Arteriopathy",
+  "abbreviation": "FCA",
+  "source_slide_count": 17,
+  "content_type": "Structured extraction of supplied teaching slides",
+  "editorial_notes": [
+    "Wording and spelling were normalized for readability. Repeated observations from the two NIMHANS slides were merged.",
+    "Study figures, imaging interpretations, and management statements are attributed to the slides. The management section records the presenter’s discussion.",
+    "Text affected by cropping and other source ambiguities are documented in the relevant sections."
+  ],
+  "definition": {
+    "sources": ["IMG_8869.jpeg"],
+    "basis": "Radiological diagnosis based on vascular imaging.",
+    "angiographic_findings": ["Stenosis", "Vessel irregularity"],
+    "laterality_as_presented": ["Unilateral", "Bilateral"],
+    "large_intracranial_arteries": [
+      "Internal carotid artery (ICA)",
+      "Middle cerebral artery (MCA)",
+      "Anterior cerebral artery (ACA)"
+    ]
+  },
+  "transient_cerebral_angiopathy": {
+    "abbreviation": "TCA",
+    "sources": ["IMG_8870.jpeg"],
+    "distribution": "Distal ICA and its proximal branches.",
+    "natural_history": "Stereotyped, monophasic course.",
+    "course": [
+      {"phase": "Early progression", "timing": "Days to weeks", "frequency_as_reported": "Frequent"},
+      {"phase": "Plateau", "timing": "By 6 months", "finding": "No further progression"},
+      {"phase": "Subsequent evolution", "finding": "Improvement in some patients, with complete resolution in a minority"}
+    ]
+  },
+  "vips_imaging_features": {
+    "sources": ["IMG_8871.jpeg"],
+    "study": "Vascular Effects of Infection in Pediatric Stroke (VIPS)",
+    "features_of_definite_arteriopathy": [
+      "Arterial banding",
+      "Intimal flap",
+      "Intramural hematoma",
+      "Ectasia or aneurysm",
+      "Pseudoaneurysm"
+    ],
+    "less_specific_features": ["Vascular irregularity", "Stenosis"]
+  },
+  "features_favoring_thrombus_without_arteriopathy": {
+    "sources": ["IMG_8872.jpeg"],
+    "features": [
+      "Abrupt, rather than tapering, vessel occlusion.",
+      "Multiple arterial occlusions within a vascular tree, suggesting embolus fragmentation.",
+      "Multiple infarcts in a pattern suggestive of cardioembolism.",
+      "Clinical history suggesting high cardioembolic risk, such as a cardiac thrombus visualized on echocardiography.",
+      "Rapid resolution of the occlusion on follow-up imaging."
+    ]
+  },
+  "vascular_imaging": {
+    "lumen_imaging_limitations": {
+      "sources": ["IMG_8873.jpeg"],
+      "points": [
+        "Standard vascular imaging primarily depicts the arterial lumen.",
+        "Limited visualization of the vessel wall makes it difficult to characterize the underlying arterial disease.",
+        "Digital subtraction angiography (DSA) does not distinguish the presence or absence of active vessel wall inflammation.",
+        "Most older studies did not use dedicated vessel wall imaging."
+      ]
+    },
+    "vessel_wall_imaging_technique": {
+      "sources": ["IMG_8874.jpeg"],
+      "abbreviation": "VWI",
+      "acquisition": [
+        "Multiplanar T1-weighted brain images before and after contrast administration.",
+        "Flow compensation.",
+        "Fat suppression."
+      ]
+    },
+    "vessel_wall_enhancement_patterns": {
+      "sources": ["IMG_8875.jpeg"],
+      "abbreviation": "VWE",
+      "measurement": "Width of the thinnest wall segment relative to the thickest segment.",
+      "concentric": {
+        "pattern": "Circumferential and uniform enhancement.",
+        "minimum_thinnest_to_thickest_width_percent": 50,
+        "minimum_inclusive": true
+      },
+      "eccentric": {
+        "one_sided_pattern": "Enhancement clearly limited to one side of the vessel wall.",
+        "circumferential_pattern": {
+          "thinnest_to_thickest_width_percent_threshold": 50,
+          "comparison": "<"
+        },
+        "matching_rule": "Either pattern qualifies under the slide definition."
+      }
+    },
+    "assessment_of_disease_activity": {
+      "sources": ["IMG_8881.jpeg"],
+      "presenter_statements": [
+        "VWI is described as the only accessible biomarker of active FCA in the presentation.",
+        "Older studies without VWI may be limited as benchmarks for the natural history of adult FCA."
+      ]
+    },
+    "modality_comparison_as_presented": {
+      "sources": ["IMG_8886.jpeg"],
+      "carotid_doppler": [
+        "Limited for surveying the entire vascular tree.",
+        "Poor acoustic window and wide interoperator variability are cited."
+      ],
+      "mri": [
+        "The slide characterizes MRI as providing indirect visualization and as limited for surveying the entire vascular tree.",
+        "The slide does not specify the MRI sequence or whether MR angiography was included in that comparison."
+      ],
+      "ct_angiography": {
+        "presenter_assessment": "Preferred noninvasive modality on the slide for surveying the vascular tree from the aortic arch through most visible large vessels.",
+        "review": ["Axial source images", "Axial maximum intensity projections (MIP)", "Sagittal MIP", "Coronal MIP"]
+      }
+    }
+  },
+  "differential_diagnosis": {
+    "sources": ["IMG_8882.jpeg"],
+    "entries": [
+      {
+        "condition": "Intracranial atherosclerotic disease (ICAD)",
+        "features_as_presented": ["Eccentric vessel wall enhancement", "Calcification and plaques on vascular imaging"],
+        "eccentric_enhancement_percent_as_reported": 80
+      },
+      {
+        "condition": "Intracranial dissection",
+        "features_as_presented": ["Eccentric vessel wall enhancement", "Flap and intraluminal hematoma", "Suggestive clinical history"],
+        "source_note": "This slide says 'intraluminal hematoma'. The separate VIPS slide lists 'intramural hematoma'."
+      },
+      {
+        "condition": "Unilateral moyamoya",
+        "features_as_presented": [
+          "No vessel wall enhancement.",
+          "Prominent basal collaterals with corresponding stenosis of the supraclinoid ICA and its branches."
+        ]
+      },
+      {
+        "condition": "Fibromuscular dysplasia",
+        "features_as_presented": ["No vessel wall enhancement", "Suggestive lesions in extracranial blood vessels"]
+      },
+      {
+        "condition": "Partially recanalized occlusion",
+        "features_as_presented": ["Enhancement subsides on follow-up imaging.", "No evidence of definite arteriopathy."],
+        "partially_visible_examples": ["Irregularity", "Stenosis", "Ectasia"],
+        "source_note": "The bottom edge cuts off the examples line. Only legible examples are listed."
+      }
+    ]
+  },
+  "clinical_presentation": {
+    "sources": ["IMG_8885.jpeg"],
+    "presentations_as_reported": ["Recurrent stroke", "Transient ischemic attack (TIA)"],
+    "vascular_distribution": ["Terminal ICA", "MCA"],
+    "acute_imaging_limit": "VWI may be unavailable or impractical in the acute setting."
+  },
+  "clinical_course_and_infarct_patterns": {
+    "sources": ["IMG_8878.jpeg"],
+    "points": [
+      "FCA is described as mostly self-limiting or monophasic.",
+      "Clinical outcome and parenchymal imaging findings may not directly reflect ongoing arteriopathy activity.",
+      "Infarcts may reflect penetrating artery involvement in the lenticulostriate distribution or watershed involvement."
+    ]
+  },
+  "nimhans_series": {
+    "sources": ["IMG_8876.jpeg", "IMG_8877.jpeg"],
+    "study_period": {"start_year": 2017, "end_year": 2025},
+    "sample_size": 45,
+    "median_follow_up_months": 30,
+    "vascular_findings": [
+      "Stenosis of the distal ICA, proximal MCA, or both.",
+      "Complete occlusion was rare."
+    ],
+    "predominant_infarct_territories": ["ICA watershed", "Lenticulostriate"],
+    "treatment_and_course_as_reported": "Rapid stabilization on antiplatelet treatment with or without steroids.",
+    "outcomes": {
+      "timepoint_months": 3,
+      "measures": [
+        {"scale": "Modified Rankin Scale", "abbreviation": "mRS", "comparison": "<", "threshold": 2, "percent": 87},
+        {"scale": "NIH Stroke Scale", "abbreviation": "NIHSS", "comparison": "<", "threshold": 4, "percent": 93}
+      ]
+    }
+  },
+  "arteriopathy_follow_up_and_pediatric_comparison": {
+    "sources": ["IMG_8880.jpeg"],
+    "follow_up_findings_as_reported": {
+      "patients_with_progressive_arteriopathy": 0,
+      "arteriopathy_improved_or_normalized_percent": 57
+    },
+    "pediatric_comparison_as_reported": {
+      "progressive_disease_percent": 6,
+      "transient_cerebral_angiopathy_percent": 94
+    },
+    "study_limitations_as_presented": [
+      "Both studies were retrospective.",
+      "The slide reports lack of vessel wall imaging across the two studies."
+    ],
+    "source_note": "The follow-up slide gives no cohort name or denominator for the 57% figure."
+  },
+  "management_discussion": {
+    "sources": ["IMG_8883.jpeg", "IMG_8884.jpeg"],
+    "mechanical_revascularization": {
+      "risks_cited": ["Restenosis", "Reocclusion", "Vessel rupture"]
+    },
+    "immunomodulation_as_presented": {
+      "rationale": "The presenter describes use of steroids or immunomodulators when findings such as VWE suggest active inflammation.",
+      "duration": "Uncertain.",
+      "vwe_subsidence_on_monthly_pulse_steroids_months": {"min": 3, "max": 4},
+      "possible_discontinuation_after_months": 6,
+      "discontinuation_context": "A subset of patients who enter remission.",
+      "features_cited_for_continued_immunomodulation": ["Reappearance of VWE", "Progression of stenosis"]
+    },
+    "antiplatelets_as_presented": "The slide states that antiplatelets may be continued indefinitely.",
+    "follow_up_imaging_as_presented": {
+      "interval_months": {"min": 3, "max": 6},
+      "purpose": "Assess progression of the lesion."
+    },
+    "source_note": "Both management images are cropped on the right. The extraction reconstructs the clear 3–4 month timing and summarizes the readable clauses on remission and continued immunomodulation."
+  }
+}
