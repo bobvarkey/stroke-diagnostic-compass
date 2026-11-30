@@ -4,6 +4,10 @@ import ClinicalSlide from "./ClinicalSlide";
 import CollapsibleModule from "./CollapsibleModule";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import slide from "@/assets/asundexian-milvexian.webp";
+import dosingSlide from "@/assets/asundexian-dosing.webp";
+import sideEffectsSlide from "@/assets/asundexian-side-effects.webp";
+import specialPopulationsSlide from "@/assets/asundexian-special-populations.webp";
+import takeHomeSlide from "@/assets/asundexian-take-home.webp";
 import {
   FACTOR_XIA_CAPTION,
   FACTOR_XIA_CITATIONS,
@@ -11,8 +15,16 @@ import {
   FACTOR_XIA_FOOTNOTE,
   FACTOR_XIA_ROWS,
   FACTOR_XIA_SUBTITLE,
+  FACTOR_XIA_SUNHARBO_FIGURES,
   FACTOR_XIA_TITLE,
 } from "@/lib/factorXIaInhibitors";
+
+const SUNHARBO_SRC: Record<(typeof FACTOR_XIA_SUNHARBO_FIGURES)[number]["key"], string> = {
+  dosing: dosingSlide,
+  "side-effects": sideEffectsSlide,
+  "special-populations": specialPopulationsSlide,
+  "take-home": takeHomeSlide,
+};
 
 function fineHover(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -147,6 +159,11 @@ export default function FactorXIaInhibitors() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="grid min-w-0 gap-4 md:grid-cols-2" data-testid="sunharbo-figures">
+          {FACTOR_XIA_SUNHARBO_FIGURES.map((figure) => (
+            <ClinicalSlide key={figure.key} src={SUNHARBO_SRC[figure.key]} alt={figure.alt} />
+          ))}
         </div>
       </div>
     </CollapsibleModule>

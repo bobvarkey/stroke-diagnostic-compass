@@ -48,3 +48,10 @@ export const FACTOR_XIA_FOOTNOTE =
 
 export const FACTOR_XIA_CITATIONS =
   "Sharma et al., NEJM 2026  /  NCT05702034, 13 Nov 2026  /  Brase et al. 2024  /  Perera et al. 2022";
+
+export const FACTOR_XIA_SUNHARBO_FIGURES = [
+  { key: "dosing", alt: "Sunharbo (asundexian) dosing: 50 mg once daily added to antiplatelet therapy; first dose within 72 hours; median treatment 14.2 months; hold for at least 24 hours before elective surgery or invasive procedures and after thrombolysis; never use as monotherapy" },
+  { key: "side-effects", alt: "Sunharbo (asundexian) side effects: diarrhea in at least 3%; bleeding including gastrointestinal, often rectal; any adverse event 69.3% vs 70.1%; serious adverse events 19.2% vs 19.5%; discontinuation 26.5% vs 26.1%; counsel patients on bleeding in the first 90 days" },
+  { key: "special-populations", alt: "Sunharbo (asundexian) special populations: renal impairment; not recommended in moderate or severe hepatic impairment; higher major bleeding over age 75; breastfeeding; no dose change, 50 mg once daily" },
+  { key: "take-home", alt: "Sunharbo (asundexian) take-home in 6 points: who, dose, benefit (ischemic stroke 6.2% vs 8.4%), risk, avoid, hold" },
+] as const;
