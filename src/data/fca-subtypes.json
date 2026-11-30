@@ -1,0 +1,17 @@
+{
+  "title": "Key Subtypes and Causes",
+  "items": [
+    {
+      "name": "Inflammatory (FCA-i)",
+      "description": "Often linked to recent or past infections, most notably varicella-zoster virus (chickenpox), as well as other viruses or inflammatory triggers."
+    },
+    {
+      "name": "Dissection (FCA-d)",
+      "description": "Related to a tear or injury within the arterial wall."
+    },
+    {
+      "name": "Undetermined (FCA-u)",
+      "description": "Cases where the underlying trigger is unclear despite vascular evaluation."
+    }
+  ]
+}

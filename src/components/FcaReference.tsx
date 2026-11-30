@@ -2,6 +2,7 @@ import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Activity } from "lucide-react";
 import data from "@/data/fca-reference.json";
+import subtypes from "@/data/fca-subtypes.json";
 import {
   humanizeKey, formatMinimumPercent, formatThresholdPercent, formatRangeField, formatStudyPeriod,
   formatOutcomeMeasure, formatNumberField, type OutcomeMeasure,
@@ -138,10 +139,22 @@ export default function FcaReference() {
       <CardContent className="space-y-3 text-sm min-w-0">
         {renderValue("editorial_notes", d.editorial_notes, "")}
         {SECTIONS.map((k) => (
-          <div key={k} className="rounded-lg border bg-card p-3 space-y-2 min-w-0">
-            <h3 className="font-semibold text-sm break-words">{humanizeKey(k)}</h3>
-            {Object.entries(d[k] as Obj).map(([sk, sv]) => renderValue(sk, sv, k))}
-          </div>
+          <React.Fragment key={k}>
+            <div className="rounded-lg border bg-card p-3 space-y-2 min-w-0">
+              <h3 className="font-semibold text-sm break-words">{humanizeKey(k)}</h3>
+              {Object.entries(d[k] as Obj).map(([sk, sv]) => renderValue(sk, sv, k))}
+            </div>
+            {k === "definition" && (
+              <div className="rounded-lg border bg-card p-3 space-y-2 min-w-0">
+                <h3 className="font-semibold text-sm break-words">{subtypes.title}</h3>
+                <ul className="list-disc pl-5 space-y-0.5">
+                  {subtypes.items.map((it, i) => (
+                    <li key={i} className="break-words"><span className="font-semibold">{it.name}:</span> {it.description}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </React.Fragment>
         ))}
       </CardContent>
     </Card>
