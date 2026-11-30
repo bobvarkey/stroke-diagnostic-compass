@@ -27,4 +27,11 @@ describe("ISPS25 other determined causes", () => {
     expect(html).toContain("Moyamoya disease/syndrome");
     expect(html).toContain("Other Determined Causes");
   });
+
+  it("links the FCA entry to the reference", () => {
+    const html = renderToStaticMarkup(React.createElement(ISPS25StrokePhenotyping));
+    expect(html).toContain('aria-label="Open FCA reference"');
+    const fca = ISPS25_OTHER_DETERMINED_CAUSES.find((c) => c.id === "focalCerebralArteriopathy");
+    expect(fca?.referenceSectionId).toBe("fca-reference");
+  });
 });

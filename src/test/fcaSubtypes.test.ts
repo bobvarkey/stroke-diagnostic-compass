@@ -25,13 +25,14 @@ describe("FCA subtypes block", () => {
     expect(subtypes.items.map((i) => `${i.name}: ${i.description}`)).toEqual(LINES);
   });
 
-  it("renders verbatim right after Definition", () => {
+  it("renders verbatim inside the subtypes section", () => {
     const text = toText(renderToStaticMarkup(React.createElement(FcaReference)));
-    expect(text).toContain(TITLE);
-    for (const l of LINES) expect(text).toContain(l);
-    const i = text.indexOf(TITLE);
-    expect(i).toBeGreaterThan(text.indexOf("Definition"));
-    expect(i).toBeLessThan(text.indexOf("Transient cerebral angiopathy"));
+    const start = text.indexOf(TITLE);
+    const end = text.indexOf("Clinical features and course");
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    const section = text.slice(start, end);
+    for (const l of LINES) expect(section).toContain(l);
   });
 
   it("JSON is byte-identical to the supplied file", () => {

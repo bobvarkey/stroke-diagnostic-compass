@@ -1,0 +1,128 @@
+{
+  "title": "Focal Cerebral Arteriopathy (FCA)",
+  "sections": [
+    {
+      "heading": "Definition",
+      "blocks": [
+        { "text": "Radiological diagnosis based on vascular imaging." },
+        { "subheading": "Angiographic findings", "bullets": ["Stenosis", "Vessel irregularity"] },
+        { "subheading": "Arteries involved", "bullets": ["Internal carotid artery (ICA)", "Middle cerebral artery (MCA)", "Anterior cerebral artery (ACA)"] },
+        { "subheading": "Laterality", "bullets": ["Unilateral", "Bilateral"] }
+      ]
+    },
+    {
+      "heading": "Key Subtypes and Causes",
+      "blocks": [
+        { "terms": [
+          { "term": "Inflammatory (FCA-i)", "text": "Often linked to recent or past infections, most notably varicella-zoster virus (chickenpox), as well as other viruses or inflammatory triggers." },
+          { "term": "Dissection (FCA-d)", "text": "Related to a tear or injury within the arterial wall." },
+          { "term": "Undetermined (FCA-u)", "text": "Cases where the underlying trigger is unclear despite vascular evaluation." }
+        ] }
+      ]
+    },
+    {
+      "heading": "Clinical features and course",
+      "blocks": [
+        { "subheading": "Presentation", "bullets": ["Recurrent stroke", "Transient ischemic attack (TIA)"] },
+        { "subheading": "Vascular distribution", "bullets": ["Terminal ICA and MCA", "Stenosis of the distal ICA, proximal MCA, or both; complete occlusion is rare."] },
+        { "subheading": "Infarct pattern", "bullets": ["Infarcts may reflect penetrating artery involvement in the lenticulostriate distribution or watershed involvement."] },
+        { "subheading": "Course", "bullets": [
+          "Mostly self-limiting or monophasic.",
+          "Clinical outcome and parenchymal imaging findings may not directly reflect ongoing arteriopathy activity."
+        ] },
+        { "subheading": "Transient cerebral angiopathy (TCA)", "bullets": [
+          "Involves the distal ICA and its proximal branches.",
+          "Stereotyped, monophasic course.",
+          "Early progression over days to weeks is frequent.",
+          "Plateau by 6 months, with no further progression.",
+          "Subsequent improvement in some patients, with complete resolution in a minority."
+        ] }
+      ]
+    },
+    {
+      "heading": "Imaging",
+      "blocks": [
+        { "subheading": "Features of definite arteriopathy", "bullets": ["Arterial banding", "Intimal flap", "Intramural hematoma", "Ectasia or aneurysm", "Pseudoaneurysm"] },
+        { "subheading": "Less specific features", "bullets": ["Vascular irregularity", "Stenosis"] },
+        { "subheading": "Features favoring thrombus without arteriopathy", "bullets": [
+          "Abrupt, rather than tapering, vessel occlusion.",
+          "Multiple arterial occlusions within a vascular tree, suggesting embolus fragmentation.",
+          "Multiple infarcts in a pattern suggestive of cardioembolism.",
+          "Clinical history suggesting high cardioembolic risk, such as a cardiac thrombus visualized on echocardiography.",
+          "Rapid resolution of the occlusion on follow-up imaging."
+        ] },
+        { "subheading": "Choice of modality", "bullets": [
+          "CT angiography is the preferred noninvasive modality for surveying the vascular tree from the aortic arch through most visible large vessels. Review axial source images, axial maximum intensity projections (MIP), sagittal MIP and coronal MIP.",
+          "Carotid Doppler is limited for surveying the entire vascular tree; poor acoustic window and wide interoperator variability.",
+          "MRI provides indirect visualization and is limited for surveying the entire vascular tree."
+        ] },
+        { "subheading": "Limits of lumen imaging", "bullets": [
+          "Standard vascular imaging primarily depicts the arterial lumen; limited visualization of the vessel wall makes it difficult to characterize the underlying arterial disease.",
+          "Digital subtraction angiography (DSA) does not distinguish the presence or absence of active vessel wall inflammation."
+        ] },
+        { "subheading": "Vessel wall imaging (VWI)", "bullets": [
+          "Multiplanar T1-weighted brain images before and after contrast administration, with flow compensation and fat suppression.",
+          "VWI is the only accessible biomarker of active FCA.",
+          "VWI may be unavailable or impractical in the acute setting.",
+          "Older studies without VWI may be limited as benchmarks for the natural history of adult FCA."
+        ] },
+        { "subheading": "Vessel wall enhancement (VWE) patterns", "bullets": [
+          "Measured as the width of the thinnest wall segment relative to the thickest segment.",
+          "Concentric: circumferential and uniform enhancement, thinnest-to-thickest width ≥50%.",
+          "Eccentric: enhancement clearly limited to one side of the vessel wall, or circumferential enhancement with thinnest-to-thickest width <50%. Either pattern qualifies."
+        ] }
+      ]
+    },
+    {
+      "heading": "Differential diagnosis",
+      "blocks": [
+        { "subheading": "Distinguishing features", "terms": [
+          { "term": "Intracranial atherosclerotic disease (ICAD)", "text": "Eccentric vessel wall enhancement (80%); calcification and plaques on vascular imaging." },
+          { "term": "Intracranial dissection", "text": "Eccentric vessel wall enhancement; flap and intraluminal hematoma; suggestive clinical history." },
+          { "term": "Unilateral moyamoya", "text": "No vessel wall enhancement; prominent basal collaterals with corresponding stenosis of the supraclinoid ICA and its branches." },
+          { "term": "Fibromuscular dysplasia", "text": "No vessel wall enhancement; suggestive lesions in extracranial blood vessels." },
+          { "term": "Partially recanalized occlusion", "text": "Enhancement subsides on follow-up imaging; no evidence of definite arteriopathy; irregularity, stenosis or ectasia may be seen." }
+        ] },
+        { "numbered": [
+          "Reversible cerebral vasoconstriction syndrome",
+          "Unilateral moyamoya disease"
+        ] },
+        { "emphasis": "However, this does not show enhancement on vessel wall imaging." },
+        { "numbered": [
+          "Dissection",
+          "Primary angiitis of the CNS",
+          "Radiation-induced angiopathy",
+          "Drug-induced vasoconstriction",
+          "Partial recanalization of thrombotic occlusion"
+        ] }
+      ]
+    },
+    {
+      "heading": "Treatment",
+      "blocks": [
+        { "subheading": "Antiplatelets", "bullets": ["Antiplatelets may be continued indefinitely."] },
+        { "subheading": "Steroids and immunomodulation", "bullets": [
+          "Used when findings such as VWE suggest active inflammation.",
+          "Duration is uncertain.",
+          "VWE subsided after 3–4 months of monthly pulse steroids.",
+          "Possible discontinuation after 6 months in a subset of patients who enter remission.",
+          "Continued immunomodulation if VWE reappears or stenosis progresses."
+        ] },
+        { "subheading": "Mechanical revascularization", "bullets": ["Risks include restenosis, reocclusion and vessel rupture."] },
+        { "subheading": "Follow-up imaging", "bullets": ["Every 3–6 months to assess progression of the lesion."] }
+      ]
+    },
+    {
+      "heading": "Prognosis and outcomes",
+      "blocks": [
+        { "bullets": [
+          "In one series (n=45, median follow-up 30 months): rapid stabilization on antiplatelet treatment with or without steroids.",
+          "At 3 months: Modified Rankin Scale (mRS) <2 in 87%; NIH Stroke Scale (NIHSS) <4 in 93%.",
+          "On follow-up imaging, no patient had progressive arteriopathy; arteriopathy improved or normalized in 57%.",
+          "In children, progressive disease in 6% and transient cerebral angiopathy in 94%.",
+          "The follow-up and pediatric comparison studies were both retrospective and lacked vessel wall imaging."
+        ] }
+      ]
+    }
+  ]
+}
