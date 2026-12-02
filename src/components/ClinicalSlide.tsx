@@ -13,7 +13,7 @@ import {
 type ClinicalSlideProps = {
   src: string;
   /** Short label shown under the card and as the enlarge dialog title. */
-  caption: string;
+  caption?: string;
   /** Description of what is visible on the slide. */
   alt: string;
 };
@@ -40,15 +40,25 @@ export default function ClinicalSlide({ src, caption, alt }: ClinicalSlideProps)
           loading="lazy"
         />
       </button>
-      <figcaption className="mt-2 text-center text-xs leading-snug text-current opacity-80">
-        {caption}
-      </figcaption>
+      {caption !== undefined && (
+        <figcaption className="mt-2 text-center text-xs leading-snug text-current opacity-80">
+          {caption}
+        </figcaption>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="flex max-h-[92vh] w-[calc(100vw-1.5rem)] min-w-0 max-w-[calc(100vw-1.5rem)] flex-col gap-3 overflow-hidden p-3 sm:max-w-5xl sm:p-4">
           <DialogHeader className="min-w-0 shrink-0 space-y-0 pr-8 text-left">
-            <DialogTitle className="min-w-0 text-sm font-medium leading-snug">{caption}</DialogTitle>
-            <DialogDescription className="sr-only">{caption}</DialogDescription>
+            <DialogTitle
+              className={
+                caption !== undefined
+                  ? "min-w-0 text-sm font-medium leading-snug"
+                  : "sr-only"
+              }
+            >
+              {caption ?? alt}
+            </DialogTitle>
+            <DialogDescription className="sr-only">{caption ?? alt}</DialogDescription>
           </DialogHeader>
           <div className="min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain">
             <img
