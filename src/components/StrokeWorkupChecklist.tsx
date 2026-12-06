@@ -79,6 +79,10 @@ import PREVENTScoreCalculator from "./PREVENTScoreCalculator";
 import CTPPenumbraCalculator from "./CTPPenumbraCalculator";
 import ISPS25StrokePhenotyping from "./ISPS25StrokePhenotyping";
 import FcaTabContent from "./FcaTabContent";
+import {
+  RADIATION_VASCULOPATHY_CHECKLIST_LINK_LABEL,
+  RADIATION_VASCULOPATHY_SECTION_ID,
+} from "@/data/radiationVasculopathy";
 import DrugInducedTabContent from "./DrugInducedTabContent";
 import { ISCHEMIC_SUB_TABS, ischemicSubTabForSection, subTabForSection, type IschemicSubTab } from "@/lib/ischemicSubTabs";
 import EsusSection from "./EsusSection";
@@ -112,6 +116,7 @@ interface TestItem {
   id: string;
   name: string;
   category: string;
+  href?: string;
 }
 
 const strokeTests: TestItem[] = [
@@ -258,7 +263,7 @@ const strokeTests: TestItem[] = [
   { id: "pheno_cardio", name: "Cardioembolism (see Cardioembolism Aetiologies below)", category: "Stroke Phenotypes" },
   { id: "pheno_esus", name: "ESUS (Embolic Stroke of Undetermined Source)", category: "Stroke Phenotypes" },
   { id: "pheno_heme", name: "Hematological Causes (APLS, PNH, sickle cell, thrombophilia)", category: "Stroke Phenotypes" },
-  { id: "pheno_radiation", name: "Radiation Vasculopathy", category: "Stroke Phenotypes" },
+  { id: "pheno_radiation", name: "Radiation Vasculopathy", category: "Stroke Phenotypes", href: tabPath("ischemic", RADIATION_VASCULOPATHY_SECTION_ID) },
   { id: "pheno_fmd", name: "Fibromuscular Dysplasia (FMD)", category: "Stroke Phenotypes" },
   { id: "pheno_dissection", name: "Arterial Dissection (carotid/vertebral)", category: "Stroke Phenotypes" },
   { id: "pheno_vasculitis", name: "CNS Vasculitis (primary or secondary)", category: "Stroke Phenotypes" },
@@ -6082,6 +6087,7 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
               { id: "stroke-history", label: "Stroke History", icon: <FileText className="h-3.5 w-3.5 text-slate-500" /> },
               { id: "stroke-phenotyping", label: "Stroke Phenotyping", icon: <Search className="h-3.5 w-3.5 text-blue-400" />, keywords: "isps25 ischemic stroke phenotyping system 2025" },
               { id: "fca-reference", label: "Focal cerebral arteriopathy (FCA)", icon: <FileText className="h-3.5 w-3.5 text-purple-500" />, keywords: "fca focal cerebral arteriopathy tca transient cerebral angiopathy vips vessel wall imaging vwi vwe nimhans nacs nilotinib" },
+              { id: RADIATION_VASCULOPATHY_SECTION_ID, label: "Radiation vasculopathy", icon: <Activity className="h-3.5 w-3.5 text-teal-500" />, keywords: "radiation vasculopathy radiotherapy neck carotid stenosis intima-media thickness imt tcar endarterectomy stenting ajnr angiopathy" },
               { id: "drug-induced-disease", label: "Drug-induced disease", icon: <Pill className="h-3.5 w-3.5 text-amber-600" />, keywords: "drug-induced disease nacs nilotinib cerebrovascular stenosis vasculopathy tki vessel wall mri fca" },
               { id: "esus", label: "ESUS", icon: <Search className="h-3.5 w-3.5 text-amber-500" />, keywords: "esus embolic stroke of undetermined source cryptogenic atrial cardiopathy pfo aortic arch plaque cancer nbte arcadia hart" },
               { id: "atrial-cardiopathy", label: "Atrial cardiopathy", icon: <Heart className="h-3.5 w-3.5 text-rose-400" />, keywords: "atrial cardiopathy ptfv1 nt-probnp lavi left atrial volume p wave terminal force esus cryptogenic arcadia" },
@@ -6576,6 +6582,15 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
                           >
                             {test.name}
                           </label>
+                          {test.href && (
+                            <a
+                              href={test.href}
+                              className="shrink-0 text-xs font-medium text-primary underline-offset-2 hover:underline"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              {RADIATION_VASCULOPATHY_CHECKLIST_LINK_LABEL}
+                            </a>
+                          )}
                         </div>
                       ))}
                     </div>

@@ -26,8 +26,12 @@ describe("FCA differential", () => {
     expect(to).toBeGreaterThan(from);
     const note = `<p class="break-words font-medium">${NOTE}</p>`;
     expect(sec).toContain(note);
-    const first = differential.first_list.map((x) => { expect(sec).toContain(li(x)); return sec.indexOf(li(x)); });
-    const second = differential.second_list.map((x) => { expect(sec).toContain(li(x)); return sec.indexOf(li(x)); });
+    const itemHtml = (x: string) =>
+      x === "Radiation-induced angiopathy"
+        ? `<li class="break-words"><a href="/?tab=ischemic#radiation-vasculopathy" class="font-medium text-primary underline-offset-2 hover:underline">${esc(x)}</a></li>`
+        : li(x);
+    const first = differential.first_list.map((x) => { expect(sec).toContain(itemHtml(x)); return sec.indexOf(itemHtml(x)); });
+    const second = differential.second_list.map((x) => { expect(sec).toContain(itemHtml(x)); return sec.indexOf(itemHtml(x)); });
     const n = sec.indexOf(note);
     expect(Math.max(...first)).toBeLessThan(n);
     expect(n).toBeLessThan(Math.min(...second));

@@ -5,6 +5,7 @@ import {
   NACS_ON_FCA_SECTION_ID,
   NACS_SECTION_ID,
 } from "@/data/nacs";
+import { RADIATION_VASCULOPATHY_SECTION_ID } from "@/data/radiationVasculopathy";
 
 export const ISCHEMIC_SUB_TABS = [
   { value: "ischemic-modules", label: "Ischemic Modules", activeClassName: "data-[state=active]:bg-accent-blue data-[state=active]:text-white" },
@@ -18,6 +19,7 @@ export type IschemicSubTab = (typeof ISCHEMIC_SUB_TABS)[number]["value"];
 export const FCA_SECTION_ID = "fca-reference";
 
 export const SUB_TAB_SECTIONS: Partial<Record<IschemicSubTab, readonly string[]>> = {
+  "carotid-revasc": [RADIATION_VASCULOPATHY_SECTION_ID],
   fca: [FCA_SECTION_ID, NACS_ON_FCA_SECTION_ID],
   [DRUG_INDUCED_SUB_TAB]: [DRUG_INDUCED_SECTION_ID, NACS_SECTION_ID],
 };

@@ -254,6 +254,7 @@ const navGroups: NavGroup[] = [
         icon: <FileText className="h-4 w-4 text-indigo-500" /> 
       },
       { id: "fca-reference", label: "Focal cerebral arteriopathy (FCA)", icon: <FileText className="h-4 w-4 text-purple-500" /> },
+      { id: "radiation-vasculopathy", label: "Radiation vasculopathy", icon: <Activity className="h-4 w-4 text-teal-600" /> },
       { id: "drug-induced-disease", label: "Drug-induced disease", icon: <Pill className="h-4 w-4 text-amber-600" /> },
       {
         id: "esus",
