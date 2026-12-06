@@ -79,7 +79,8 @@ import PREVENTScoreCalculator from "./PREVENTScoreCalculator";
 import CTPPenumbraCalculator from "./CTPPenumbraCalculator";
 import ISPS25StrokePhenotyping from "./ISPS25StrokePhenotyping";
 import FcaTabContent from "./FcaTabContent";
-import { ISCHEMIC_SUB_TABS, FCA_SECTION_ID, ischemicSubTabForSection, type IschemicSubTab } from "@/lib/ischemicSubTabs";
+import DrugInducedTabContent from "./DrugInducedTabContent";
+import { ISCHEMIC_SUB_TABS, ischemicSubTabForSection, subTabForSection, type IschemicSubTab } from "@/lib/ischemicSubTabs";
 import EsusSection from "./EsusSection";
 import AtrialCardiopathyChecklist from "./AtrialCardiopathyChecklist";
 import StrokeHistoryTemplate from "./StrokeHistoryTemplate";
@@ -5690,19 +5691,21 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
   }, [view.tab, view.sectionId]);
   useEffect(() => {
     const timers: number[] = [];
-    const onFca = (e: Event) => {
-      if ((e as CustomEvent).detail !== FCA_SECTION_ID) return;
-      setIschemicSubTab("fca");
+    const onSubTabSection = (e: Event) => {
+      const id = (e as CustomEvent).detail;
+      const sub = subTabForSection(typeof id === "string" ? id : undefined);
+      if (!sub) return;
+      setIschemicSubTab(sub);
       [50, 200, 500].forEach((ms) => {
         timers.push(window.setTimeout(() => {
-          const el = document.getElementById(FCA_SECTION_ID);
+          const el = document.getElementById(id);
           if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 136), behavior: "instant" });
         }, ms));
       });
     };
-    window.addEventListener(NAVIGATE_SECTION_EVENT, onFca);
+    window.addEventListener(NAVIGATE_SECTION_EVENT, onSubTabSection);
     return () => {
-      window.removeEventListener(NAVIGATE_SECTION_EVENT, onFca);
+      window.removeEventListener(NAVIGATE_SECTION_EVENT, onSubTabSection);
       timers.forEach((t) => window.clearTimeout(t));
     };
   }, []);
@@ -6078,7 +6081,8 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
               { id: "lipid-risk", label: "Lipid Risk", icon: <Pill className="h-3.5 w-3.5 text-yellow-500" /> },
               { id: "stroke-history", label: "Stroke History", icon: <FileText className="h-3.5 w-3.5 text-slate-500" /> },
               { id: "stroke-phenotyping", label: "Stroke Phenotyping", icon: <Search className="h-3.5 w-3.5 text-blue-400" />, keywords: "isps25 ischemic stroke phenotyping system 2025" },
-              { id: "fca-reference", label: "Focal cerebral arteriopathy (FCA)", icon: <FileText className="h-3.5 w-3.5 text-purple-500" />, keywords: "fca focal cerebral arteriopathy tca transient cerebral angiopathy vips vessel wall imaging vwi vwe nimhans" },
+              { id: "fca-reference", label: "Focal cerebral arteriopathy (FCA)", icon: <FileText className="h-3.5 w-3.5 text-purple-500" />, keywords: "fca focal cerebral arteriopathy tca transient cerebral angiopathy vips vessel wall imaging vwi vwe nimhans nacs nilotinib" },
+              { id: "drug-induced-disease", label: "Drug-induced disease", icon: <Pill className="h-3.5 w-3.5 text-amber-600" />, keywords: "drug-induced disease nacs nilotinib cerebrovascular stenosis vasculopathy tki vessel wall mri fca" },
               { id: "esus", label: "ESUS", icon: <Search className="h-3.5 w-3.5 text-amber-500" />, keywords: "esus embolic stroke of undetermined source cryptogenic atrial cardiopathy pfo aortic arch plaque cancer nbte arcadia hart" },
               { id: "atrial-cardiopathy", label: "Atrial cardiopathy", icon: <Heart className="h-3.5 w-3.5 text-rose-400" />, keywords: "atrial cardiopathy ptfv1 nt-probnp lavi left atrial volume p wave terminal force esus cryptogenic arcadia" },
               { id: "lab-investigations", label: "Lab Investigations", icon: <TestTube className="h-3.5 w-3.5 text-green-400" />, keywords: "labs ocr cbc coagulation lipid" },
@@ -6730,6 +6734,9 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
             </TabsContent>
             <TabsContent value="fca" className="space-y-6 mt-4">
               <FcaTabContent />
+            </TabsContent>
+            <TabsContent value="drug-induced" className="space-y-6 mt-4">
+              <DrugInducedTabContent />
             </TabsContent>
           </Tabs>
         </TabsContent>

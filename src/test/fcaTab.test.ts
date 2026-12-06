@@ -8,7 +8,7 @@ import FcaTabContent from "@/components/FcaTabContent";
 
 describe("FCA sub-tab", () => {
   it("lists the sub-tabs", () => {
-    expect(ISCHEMIC_SUB_TABS.map((t) => t.value)).toEqual(["ischemic-modules", "carotid-revasc", "fca"]);
+    expect(ISCHEMIC_SUB_TABS.map((t) => t.value)).toEqual(["ischemic-modules", "carotid-revasc", "fca", "drug-induced"]);
     expect(ISCHEMIC_SUB_TABS[2].label).toBe("FCA");
   });
   it("maps sections to sub-tabs", () => {
