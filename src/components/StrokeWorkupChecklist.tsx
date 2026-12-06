@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Stethoscope, Activity, Heart, Brain, Eye, TestTube, Search, Droplets, ArrowRight, ChevronDown, ChevronLeft, AlertTriangle, Zap, Layers, Beaker, Target, Crosshair, BarChart3, Calculator, ClipboardList, FileText, Pill, ShieldAlert, Syringe, HeartPulse, ScanSearch, ExternalLink, Waves } from "lucide-react";
+import { Stethoscope, Activity, Heart, Brain, Eye, TestTube, Search, Droplets, ArrowRight, ChevronDown, ChevronLeft, AlertTriangle, Zap, Layers, Beaker, Target, Crosshair, BarChart3, Calculator, ClipboardList, FileText, Pill, ShieldAlert, Syringe, HeartPulse, ScanSearch, ExternalLink, Waves, Scissors } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 type NIHSSItemMeta = { canBeUntestable?: boolean; neverUntestable?: boolean; untestableReason?: string };
@@ -59,6 +59,7 @@ import RecurrentStrokeDOACPathway from "./RecurrentStrokeDOACPathway";
 import PCNSVImagingSection from "./PCNSVImagingSection";
 import StrokeHeartSyndromeSection from "./StrokeHeartSyndromeSection";
 import IcasDaptSection from "./IcasDaptSection";
+import PerioperativeAntithromboticSection from "./PerioperativeAntithromboticSection";
 import PfoClosureSlides from "./PfoClosureSlides";
 import FactorXIaInhibitors from "./FactorXIaInhibitors";
 import { FACTOR_XIA_SECTION_ID, FACTOR_XIA_TITLE } from "@/lib/factorXIaInhibitors";
@@ -6058,6 +6059,7 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
               { id: "pcnsv", label: "PCNSV (CNS Vasculitis)", icon: <Brain className="h-3.5 w-3.5 text-fuchsia-500" />, keywords: "pacns primary cns vasculitis cerebellar tonsillar hemorrhage enhancement swi" },
               { id: "stroke-heart", label: "Stroke-Heart Syndrome", icon: <HeartPulse className="h-3.5 w-3.5 text-rose-500" />, keywords: "stroke heart syndrome shs takotsubo troponin ecg qtc arrhythmia atrial fibrillation lv dysfunction heart failure neurogenic myocardial injury autonomic insular" },
               { id: "anticoagulant-reversal", label: "Anticoagulant Reversal", icon: <ShieldAlert className="h-3.5 w-3.5 text-rose-500" />, keywords: "pcc 4f-pcc andexanet reversal platelets desmopressin ncs sccm ich bleeding doac xa inhibitor" },
+              { id: "perioperative-antithrombotic", label: "Preop Antiplatelet / Anticoagulant Hold", icon: <Scissors className="h-3.5 w-3.5 text-orange-500" />, keywords: "preoperative perioperative surgery procedure hold stop interrupt discontinue doac apixaban rivaroxaban edoxaban dabigatran warfarin acenocoumarol inr bridging bridge trial aspirin stent cardiology cataract endoscopy filling dental neuraxial spinal" },
               { id: "ischemic-ich-options", label: "ICH Treatment Options", icon: <ShieldAlert className="h-3.5 w-3.5 text-rose-500" />, keywords: "ich hemorrhagic transformation reversal pcc andexanet platelets plan" },
               { id: "lvo-dashboard", label: "LVO Dashboard", icon: <Crosshair className="h-3.5 w-3.5 text-rose-500" /> },
               { id: "vessel-occlusion-spectrum", label: "Occlusion Spectrum", icon: <Brain className="h-3.5 w-3.5 text-indigo-500" /> },
@@ -6136,6 +6138,11 @@ export default function StrokeWorkupChecklist({ patient, onPatientDataChange }: 
           {/* Anticoagulant Reversal — NCS/SCCM guideline update (PCC, andexanet, platelets, desmopressin) */}
           <LazySection id="anticoagulant-reversal">
             <AnticoagulantReversalSection />
+          </LazySection>
+
+          {/* Perioperative antiplatelet/anticoagulant discontinuation — 2025 Spanish consensus summary */}
+          <LazySection id="perioperative-antithrombotic">
+            <PerioperativeAntithromboticSection />
           </LazySection>
 
           {/* ICH treatment options (hemorrhagic transformation / antithrombotic ICH) — feeds Stroke Plan */}

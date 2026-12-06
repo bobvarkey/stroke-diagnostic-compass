@@ -95,6 +95,7 @@ export const SECTION_TO_TAB: Record<string, string> = {
   "pcnsv": "ischemic",
   "stroke-heart": "ischemic",
   "recurrent-doac": "ischemic",
+  "perioperative-antithrombotic": "ischemic",
 };
 
 const LAZY_PARENT: Record<string, string> = {
