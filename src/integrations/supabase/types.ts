@@ -20,6 +20,7 @@ export type Database = {
           email: string
           note: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -39,6 +40,7 @@ export type Database = {
           id: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -68,6 +70,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_minor: number
           created_at?: string
@@ -107,6 +110,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -150,6 +154,7 @@ export type Database = {
           updated_at: string
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           active_editors?: Json | null
           age?: number | null
@@ -193,6 +198,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -217,6 +223,7 @@ export type Database = {
           event_type: string
           received_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           event_type: string
@@ -241,6 +248,7 @@ export type Database = {
           nsa_notified: boolean
           patient_id: string
         }
+        ComputedFields: never
         Insert: {
           activated_by?: string | null
           code_level: Database["public"]["Enums"]["stroke_code_level"]
@@ -279,6 +287,7 @@ export type Database = {
           phone_number: string
           role: Database["public"]["Enums"]["stroke_contact_role"]
         }
+        ComputedFields: never
         Insert: {
           activation_id: string
           call_ended_at?: string | null
@@ -334,6 +343,7 @@ export type Database = {
           role: Database["public"]["Enums"]["stroke_contact_role"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code_level?: Database["public"]["Enums"]["stroke_code_level"]
           created_at?: string
@@ -369,6 +379,7 @@ export type Database = {
           voice_message_code_1: string | null
           voice_message_code_2: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           facility_id?: string
@@ -406,6 +417,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_period_end?: string | null
@@ -451,6 +463,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_minor?: number | null
           created_at?: string
@@ -488,6 +501,7 @@ export type Database = {
           message: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -509,6 +523,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -543,7 +558,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      my_enterprise_access: { Args: never; Returns: string }
+      my_enterprise_access: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "user"
