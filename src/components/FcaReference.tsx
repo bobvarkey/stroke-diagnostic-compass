@@ -4,6 +4,27 @@ import { Activity } from "lucide-react";
 import fcaMra from "@/assets/fca-mra.webp";
 import consolidated from "@/data/fca-consolidated.json";
 import type { ConsolidatedDoc } from "@/lib/fcaConsolidated";
+import { tabPath } from "@/lib/tabNavigation";
+import {
+  RADIATION_INDUCED_ANGIOPATHY,
+  RADIATION_VASCULOPATHY_SECTION_ID,
+} from "@/data/radiationVasculopathy";
+
+function numberedItem(x: string) {
+  if (x === RADIATION_INDUCED_ANGIOPATHY) {
+    return (
+      <li className="break-words">
+        <a
+          href={tabPath("ischemic", RADIATION_VASCULOPATHY_SECTION_ID)}
+          className="font-medium text-primary underline-offset-2 hover:underline"
+        >
+          {x}
+        </a>
+      </li>
+    );
+  }
+  return <li className="break-words">{x}</li>;
+}
 
 const doc = consolidated as ConsolidatedDoc;
 
@@ -31,7 +52,7 @@ const FcaReference = () => (
               )}
               {b.numbered && (
                 <ol className="list-decimal pl-5 space-y-0.5">
-                  {b.numbered.map((x, k) => <li key={k} className="break-words">{x}</li>)}
+                  {b.numbered.map((x, k) => <React.Fragment key={k}>{numberedItem(x)}</React.Fragment>)}
                 </ol>
               )}
               {b.terms && (

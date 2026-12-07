@@ -71,6 +71,7 @@ export const SECTION_TO_TAB: Record<string, string> = {
   "fca-reference": "ischemic",
   "nacs": "ischemic",
   "nacs-on-fca": "ischemic",
+  "radiation-vasculopathy": "ischemic",
   "drug-induced-disease": "ischemic",
   "treatment-recommender": "ischemic",
   "recurrent-dapt": "ischemic",

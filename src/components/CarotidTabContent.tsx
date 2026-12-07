@@ -7,6 +7,8 @@ import { NAVIGATE_SECTION_EVENT } from "@/lib/sectionTabs";
 import { Activity, FileText, GitBranch, HeartPulse, ShieldAlert, Waves } from "lucide-react";
 import AcetazolamideAslCvr from "@/components/AcetazolamideAslCvr";
 import TcdBhiCvr from "@/components/TcdBhiCvr";
+import RadiationVasculopathySection from "@/components/RadiationVasculopathySection";
+import { RADIATION_VASCULOPATHY_SECTION_ID } from "@/data/radiationVasculopathy";
 import carotidAlgorithmPoster from "@/assets/carotid-revascularisation-algorithm.jpg";
 import carotidLandmarkTrials from "@/assets/carotid-landmark-trials.png";
 
@@ -32,6 +34,7 @@ const CarotidTabContent = ({ embedded = false }: CarotidTabContentProps) => {
           { id: "carotid-landmark-trials", label: "Landmark trials slide", icon: <FileText className="h-3.5 w-3.5 text-teal-500" /> },
           { id: "acetazolamide-asl-cvr", label: "Acetazolamide MRI-ASL CVR", icon: <Activity className="h-3.5 w-3.5 text-teal-500" />, keywords: "acetazolamide diamox asl pcasl cvr cerebrovascular reserve moyamoya stenosis oral mri cbf" },
           { id: "tcd-bhi-cvr", label: "TCD BHI CVR", icon: <Waves className="h-3.5 w-3.5 text-sky-500" />, keywords: "tcd bhi breath-holding breath hold index cerebrovascular reactivity transcranial doppler mca mfv carotid stenosis" },
+          { id: RADIATION_VASCULOPATHY_SECTION_ID, label: "Radiation-induced carotid stenosis", icon: <Activity className="h-3.5 w-3.5 text-teal-500" />, keywords: "radiation vasculopathy radiotherapy neck carotid stenosis intima-media thickness imt tcar endarterectomy stenting ajnr" },
         ]}
         onNavigateToSection={(id) => {
           if (!embedded) {
@@ -113,6 +116,10 @@ const CarotidTabContent = ({ embedded = false }: CarotidTabContentProps) => {
 
       <AcetazolamideAslCvr />
       <TcdBhiCvr />
+
+      <div className="scroll-mt-24">
+        <RadiationVasculopathySection />
+      </div>
 
       <div className="text-center text-sm text-muted-foreground border-t pt-4">
         <p>Carotid revascularisation evidence summary — Always correlate with current guidelines and local outcomes</p>
